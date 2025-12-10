@@ -1,7 +1,7 @@
 import uuid
 import json
 import logging
-from pymongo.errors import OperationFailure
+from pymongo.errors import OperationFailure, DuplicateKeyError
 from pymongo.errors import PyMongoError
 import time
 from be.model import db_conn
@@ -75,6 +75,9 @@ class Buyer(db_conn.DBConn):
             })
 
             order_id = uid
+        except DuplicateKeyError as e:
+            logging.info("540, {}".format(str(e)))
+            return 540, "{}".format(str(e)), {}
         except PyMongoError as e:
             logging.info("528, {}".format(str(e)))
             return 528, "{}".format(str(e)),{}

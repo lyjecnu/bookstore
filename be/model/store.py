@@ -22,7 +22,7 @@ class Store:
             self.db.new_order.create_index("order_id", unique=True)
             self.db.new_order.create_index(["order_id",'store_id'],unique=True)
             self.db.new_order_detail.create_index(['order_id','book_id'],unique=True)
-            self.db.new_order_detail.create_index('order_id', unique=True)
+            self.db.new_order_detail.create_index('order_id')
             self.db.book.create_index('id',unique=True)
             self.db.new_order.create_index('user_id')
             self.db.new_order_detail.create_index('user_id')
